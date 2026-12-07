@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SiGesEM MT</title>
+<meta name="theme-color" content="#0F172A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SiGesEM MT">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#fff;color:#0F172A;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+  #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#fff;z-index:2;transition:opacity .4s}
+  #splash img{width:200px;height:200px}
+  #splash.off{opacity:0;pointer-events:none}
+  #msg{max-width:320px;text-align:center;font-size:17px;opacity:.85}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#F8FAFC}
+</style>
+</head>
+<body>
+<div id="splash"><img src="icon-192.png" alt="Logo"><div id="msg">Cargando…</div></div>
+<iframe id="app" title="Gestión de Mantenimientos" allow="camera; clipboard-write; fullscreen"></iframe>
+<script>
+  /* URL de la aplicación web de Apps Script */
+  var URL_APP = 'https://script.google.com/macros/s/AKfycby5jF63Q3pvOCIByxPq-U2-1-wMG1MEmGoAIG6w6ATGHvTn_0b8xOIxhOvj0rGz4Q6g/exec';
+
+  var f = document.getElementById('app'), s = document.getElementById('splash'), m = document.getElementById('msg');
+  function cargar() {
+    if (!navigator.onLine) { m.innerHTML = 'Sin conexión.<br>Conéctese a Internet para abrir la aplicación.'; return; }
+    m.textContent = 'Cargando…'; f.src = URL_APP;
+  }
+  f.addEventListener('load', function () { setTimeout(function () { s.classList.add('off'); }, 400); });
+  window.addEventListener('online', function () { if (!f.src || s.className !== 'off') cargar(); });
+  cargar();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>
